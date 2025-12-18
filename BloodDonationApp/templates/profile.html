@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Donor Profile - LifeFlow{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12">
+  <div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-lg shadow-lg p-8">
+      <!-- Profile Header -->
+      <div class="text-center mb-8 pb-8 border-b-2 border-gray-200">
+        <div class="text-6xl mb-4">👤</div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">{{ donor.name }}</h2>
+        <p class="text-gray-600">Donor Profile</p>
+      </div>
+
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="p-4 mb-4 rounded {% if category == 'error' %}bg-red-100 text-red-700{% elif category == 'success' %}bg-green-100 text-green-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- Profile Details -->
+      <div class="space-y-6">
+        <!-- Blood Group -->
+        <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-600">
+          <label class="text-sm font-semibold text-gray-600 uppercase">Blood Group</label>
+          <p class="text-2xl font-bold text-red-700 mt-2">{{ donor.blood_group }}</p>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- City -->
+          <div class="border-l-4 border-blue-600 bg-blue-50 p-6 rounded-lg">
+            <label class="text-sm font-semibold text-gray-600 uppercase">City</label>
+            <p class="text-lg font-semibold text-blue-700 mt-2">{{ donor.city }}</p>
+          </div>
+
+          <!-- Email -->
+          <div class="border-l-4 border-green-600 bg-green-50 p-6 rounded-lg">
+            <label class="text-sm font-semibold text-gray-600 uppercase">Email</label>
+            <p class="text-lg font-semibold text-green-700 mt-2 break-all">
+              {% if donor.email %}
+                {{ donor.email }}
+              {% else %}
+                <span class="text-gray-500">Not provided</span>
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- Phone -->
+          <div class="border-l-4 border-purple-600 bg-purple-50 p-6 rounded-lg">
+            <label class="text-sm font-semibold text-gray-600 uppercase">Phone</label>
+            <p class="text-lg font-semibold text-purple-700 mt-2">
+              {% if donor.phone %}
+                {{ donor.phone }}
+              {% else %}
+                <span class="text-gray-500">Not provided</span>
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- Registered Date -->
+          <div class="border-l-4 border-orange-600 bg-orange-50 p-6 rounded-lg">
+            <label class="text-sm font-semibold text-gray-600 uppercase">Registered Since</label>
+            <p class="text-lg font-semibold text-orange-700 mt-2">
+              {% if donor.created_at %}
+                {{ donor.created_at.strftime('%B %d, %Y') if donor.created_at else 'N/A' }}
+              {% else %}
+                N/A
+              {% endif %}
+            </p>
+          </div>
+        </div>
+
+        <!-- Donor ID -->
+        <div class="bg-gray-100 p-6 rounded-lg">
+          <label class="text-sm font-semibold text-gray-600 uppercase">Donor ID</label>
+          <p class="text-lg font-mono text-gray-800 mt-2">#{{ donor.id }}</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-8 border-t-2 border-gray-200">
+          <a href="{{ url_for('search_page') }}" class="flex-1 btn text-center">
+            🔍 Search Donors
+          </a>
+          <a href="{{ url_for('emergency') }}" class="flex-1 btn text-center">
+            🚨 Post Emergency
+          </a>
+        </div>
+
+        <!-- Logout Button (Bottom) -->
+        <div class="flex flex-col gap-3 pt-8">
+          <a href="{{ url_for('index') }}" class="text-center px-6 py-3 bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300 transition">
+            ← Back to Home
+          </a>
+          <a href="{{ url_for('donor_logout') }}" class="text-center px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition">
+            🚪 Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="20" fill="url(#logoGrad)"/>
+  <path d="M 60 20 Q 75 20 75 35 Q 75 50 60 65 Q 45 50 45 35 Q 45 20 60 20 Z" fill="#fff" opacity="0.9"/>
+  <circle cx="60" cy="85" r="20" fill="#fff" opacity="0.9"/>
+  <text x="60" y="110" font-family="Arial, sans-serif" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">LifeFlow</text>
+</svg>

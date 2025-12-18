@@ -1,0 +1,354 @@
+/*
+  Organized site stylesheet
+  Sections:
+   1) Variables
+   2) Base / typography
+   3) Layout helpers (panels, buttons)
+   4) Forms
+   5) Components (hero, donor-card)
+   6) Responsive tweaks
+*/
+
+:root {
+  /* Color tokens - Bright & Vibrant */
+  --brand-red: #dc2626;
+  --brand-accent: #ef4444;
+  --bright-orange: #f97316;
+  --bright-yellow: #fbbf24;
+  --bright-blue: #3b82f6;
+  --bright-green: #10b981;
+  --bg-light: #f9fafb;
+  --text-dark: #0f172a; /* darker for better contrast */
+  --muted: #374151; /* darker muted gray */
+  --card-bg: #ffffff;
+  --shadow: 0 8px 20px rgba(0,0,0,0.1);
+  --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* -----------------------
+   2) Base / typography
+   ----------------------- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fef2f2 0%, #f0f9ff 50%, #f0fdf4 100%);
+  color: var(--text-dark);
+  margin: 0;
+  min-height: 100vh;
+}
+
+.muted { color: var(--muted); }
+
+/* Ensure primary text elements use the dark color for readability */
+h1, h2, h3, h4, h5, h6,
+p, li, label, small, span, a {
+  color: var(--text-dark);
+}
+
+/* Make links clearly visible but conservative */
+a {
+  color: var(--text-dark);
+  text-decoration: underline dotted;
+}
+
+a:hover {
+  color: var(--brand-red);
+  text-decoration: underline;
+}
+
+/* -----------------------
+   3) Layout helpers
+   ----------------------- */
+.nav {
+  border-bottom: 2px solid rgba(220,38,38,0.1);
+  background: linear-gradient(90deg, #fff, #fef2f2);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.panel {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(220,38,38,0.08);
+  transition: all 0.3s ease;
+}
+
+.panel:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card-strong {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(220,38,38,0.08);
+  transition: all 0.3s ease;
+}
+
+.card-strong:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* -----------------------
+   4) Buttons
+   ----------------------- */
+.btn {
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-accent));
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(220,38,38,0.3);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220,38,38,0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  border: 2px solid var(--brand-red);
+  color: #fff;
+  background: linear-gradient(135deg, rgba(220,38,38,0.9), rgba(239,68,68,0.9));
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(220,38,38,0.3);
+}
+
+.btn-outline:hover {
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-accent));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220,38,38,0.4);
+}
+
+.btn-secondary {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-accent));
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(220,38,38,0.3);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220,38,38,0.4);
+}
+
+.btn-success {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-accent));
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(220,38,38,0.3);
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220,38,38,0.4);
+}
+
+.btn-warning {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-accent));
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(220,38,38,0.3);
+}
+
+.btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220,38,38,0.4);
+}
+
+/* Specific styling for the primary login button to improve visibility */
+.btn-login {
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-accent));
+  color: #ffffff;
+  font-weight: 800;
+  padding: 14px 24px;
+  font-size: 1.05rem;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 8px 18px rgba(15,23,42,0.12);
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15,23,42,0.14);
+  filter: brightness(1.02);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+/* -----------------------
+   5) Forms
+   ----------------------- */
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 4px rgba(220,38,38,0.1);
+  background: #fff;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+/* -----------------------
+   6) Components
+   ----------------------- */
+.hero-bg {
+  background: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-accent) 50%, #fca5a5 100%);
+  border-radius: 16px;
+  padding: 40px;
+  color: white;
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-img {
+  object-fit: cover;
+  border-radius: 12px;
+  width: 100%;
+  height: 280px;
+  transition: transform 0.3s ease;
+}
+
+.feature-img:hover {
+  transform: scale(1.05);
+}
+
+.donor-card {
+  background: linear-gradient(135deg, #fff 0%, #fef2f2 100%);
+  border-radius: 12px;
+  padding: 16px;
+  border: 2px solid rgba(220,38,38,0.15);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.donor-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: var(--brand-red);
+}
+
+.donor-avatar {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+  border: 3px solid var(--brand-red);
+}
+
+.blood-badge {
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-accent));
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(220,38,38,0.3);
+}
+
+/* Hero section styling */
+.hero {
+  padding: 48px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(220,38,38,0.08) 0%, rgba(239,68,68,0.08) 100%);
+}
+
+/* subtle scrollbar for desktop */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--brand-red), var(--brand-accent));
+  border-radius: 999px;
+}
+
+/* Spinner used during AJAX searches */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid rgba(220,38,38,0.2);
+  border-top-color: var(--brand-red);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* -----------------------
+   7) Image styling
+   ----------------------- */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.feature-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.donor-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(220,38,38,0.2);
+  display: block;
+}
+
+/* -----------------------
+   8) Responsive tweaks
+   ----------------------- */
+@media (max-width:768px){
+  .grid { grid-template-columns: 1fr !important; }
+  .hero-bg { padding: 24px; }
+  .panel { padding: 16px; }
+}
+

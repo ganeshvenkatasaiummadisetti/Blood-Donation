@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>LifeFlow — Blood Donation & Emergency Help (Demo)</title>
+
+  <!-- Tailwind CDN for fast styling (no build step) -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#b91c1c;     /* more visible deeper red */
+      --accent:#ef4444;
+      --muted:#6b7280;
+      --card-bg: #fff;
+    }
+
+    /* stronger hero gradient and card shadows */
+    .hero-bg{
+      background: linear-gradient(135deg, rgba(185,28,28,0.95), rgba(239,68,68,0.85)), url('https://images.unsplash.com/photo-1580281657523-66b1a3b1ce3c?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a6dfb2b7d1e9b4f6c6e0e8d9a4c1f3b');
+      background-blend-mode: overlay;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-strong {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(11,18,30,0.10);
+    }
+
+    .btn-brand {
+      background: linear-gradient(90deg,var(--brand),var(--accent));
+      color: white;
+    }
+
+    /* subtle focus and hover */
+    .btn-outline-brand {
+      border: 2px solid rgba(185,28,28,0.12);
+      color: var(--brand);
+    }
+
+    .feature-img { object-fit: cover; border-radius: 8px; width:100%; height:260px; }
+
+    /* mobile menu animation */
+    .mobile-menu-enter { animation: slideDown .18s ease-out; }
+    @keyframes slideDown { from { transform: translateY(-6px); opacity:0 } to { transform: translateY(0); opacity:1 } }
+
+    /* custom table */
+    .compatibility-cell:hover { background-color: rgba(239,68,68,0.06); transition: all .18s ease; }
+
+    /* visible scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(var(--brand), var(--accent)); border-radius: 999px; }
+
+    /* small tweaks for readability */
+    .lead-strong { color: rgba(255,255,255,0.95); font-weight:600; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-900">
+
+<!-- NAV -->
+<nav class="bg-white shadow sticky top-0 z-40">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between py-4">
+      <div class="flex items-center space-x-3">
+        <img src="https://images.unsplash.com/photo-1586773860419-3b46b5b9a623?q=80&w=80&auto=format&fit=crop&ixlib=rb-4.0.3&s=2a8b1b3b3f6b5f8a8d5f7b5b4d7b6e2d" alt="logo" class="w-10 h-10 rounded-lg shadow-sm">
+        <div>
+          <div class="text-xl font-bold text-gray-800">LifeFlow</div>
+          <div class="text-sm muted">Blood Donation & Emergency Help</div>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center space-x-6">
+        <a class="text-gray-700 hover:text-red-700 transition nav-link" href="#home">Home</a>
+        <a class="text-gray-700 hover:text-red-700 transition nav-link" href="#about">About</a>
+        <a class="text-gray-700 hover:text-red-700 transition nav-link" href="#donation-process">Process</a>
+        <a class="text-gray-700 hover:text-red-700 transition nav-link" href="#search">Search</a>
+        <a class="text-gray-700 hover:text-red-700 transition nav-link" href="#emergency">Emergency</a>
+        <button onclick="openLoginModal()" class="px-4 py-2 rounded-lg bg-white border border-red-200 text-red-700 hover:bg-red-50 transition">Login</button>
+      </div>
+
+      <button id="mobile-open" class="md:hidden p-2 rounded hover:bg-gray-100">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+    <div class="container mx-auto px-4 py-4 flex flex-col space-y-3 mobile-menu-enter">
+      <a href="#home" class="text-gray-700 hover:text-red-700">Home</a>
+      <a href="#about" class="text-gray-700 hover:text-red-700">About</a>
+      <a href="#donation-process" class="text-gray-700 hover:text-red-700">Process</a>
+      <a href="#search" class="text-gray-700 hover:text-red-700">Search</a>
+      <a href="#emergency" class="text-gray-700 hover:text-red-700">Emergency</a>
+      <button onclick="openLoginModal()" class="mt-2 px-4 py-2 rounded bg-red-600 text-white">Login</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero-bg text-white">
+  <div class="container mx-auto px-4 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Donate Blood — Save Lives</h1>
+        <p class="lead-strong text-lg md:text-xl mb-6">LifeFlow connects willing donors with patients and hospitals in urgent need. Fast, reliable, and community-driven.</p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="#donation-process" class="btn-brand px-6 py-3 rounded-lg shadow hover:opacity-95">How to Donate</a>
+          <a href="#search" class="bg-white text-red-700 px-6 py-3 rounded-lg shadow hover:opacity-95">Find Donor</a>
+          <button onclick="checkAuth('donate')" class="px-6 py-3 rounded-lg border-2 border-white text-white hover:bg-white hover:text-red-700 transition">Donate Now</button>
+        </div>
+        <div class="mt-8 grid grid-cols-3 gap-4 max-w-md">
+          <div class="bg-white rounded-lg p-3 shadow text-center">
+            <div class="text-2xl font-bold text-red-600">3</div><div class="text-sm muted">Lives per donation</div>
+          </div>
+          <div class="bg-white rounded-lg p-3 shadow text-center">
+            <div class="text-2xl font-bold text-red-600">15 min</div><div class="text-sm muted">Avg donation time</div>
+          </div>
+          <div class="bg-white rounded-lg p-3 shadow text-center">
+            <div class="text-2xl font-bold text-red-600">All</div><div class="text-sm muted">All safe blood types accepted</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden lg:block">
+        <img src="https://images.unsplash.com/photo-1580281657523-66b1a3b1ce3c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a6dfb2b7d1e9b4f6c6e0e8d9a4c1f3b"
+             alt="donation" class="rounded-lg shadow-lg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Why Blood Donation Matters</h2>
+        <p class="text-gray-700 mb-4">Blood transfusions are essential for surgeries, trauma care, cancer treatment, anemia management, and childbirth complications. A reliable donor network reduces shortages and saves lives daily.</p>
+        <ul class="list-disc ml-5 muted space-y-2">
+          <li><strong>Emergency readiness:</strong> Immediate donor availability reduces treatment delays.</li>
+          <li><strong>Community health:</strong> Voluntary donations prevent reliance on paid or unsafe sources.</li>
+          <li><strong>Simple & safe:</strong> Modern donation uses sterile single-use kits and quick recovery procedures.</li>
+        </ul>
+        <p class="text-sm muted mt-4">Source: WHO guidelines on safe blood donation.</p>
+      </div>
+      <div>
+        <div class="card-strong p-4">
+          <img src="https://images.unsplash.com/photo-1586773860419-3b46b5b9a623?q=80&w=1100&auto=format&fit=crop&ixlib=rb-4.0.3&s=2a8b1b3b3f6b5f8a8d5f7b5b4d7b6e2d"
+               alt="about image" class="feature-img mb-4">
+          <h4 class="text-xl font-semibold mb-2">Community Impact</h4>
+          <p class="muted">LifeFlow partners with local blood banks, NGOs, and hospitals to coordinate donation drives and ensure ethical blood collection across the region.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Donation Process -->
+<section id="donation-process" class="py-14 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-10">
+      <h3 class="text-3xl font-bold">Donation Process — Simple Steps</h3>
+      <p class="muted mt-2">Fast, safe, and respectful to donors — here's what to expect.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card-strong p-6 text-center">
+        <div class="w-12 h-12 bg-red-600 text-white rounded-full mx-auto flex items-center justify-center font-bold mb-3">1</div>
+        <h4 class="font-semibold">Register</h4>
+        <p class="muted mt-2">Sign up online or at a donation center with ID and basic checks.</p>
+      </div>
+
+      <div class="card-strong p-6 text-center">
+        <div class="w-12 h-12 bg-red-600 text-white rounded-full mx-auto flex items-center justify-center font-bold mb-3">2</div>
+        <h4 class="font-semibold">Health Check</h4>
+        <p class="muted mt-2">Quick vitals check — blood pressure, hemoglobin, and temperature.</p>
+      </div>
+
+      <div class="card-strong p-6 text-center">
+        <div class="w-12 h-12 bg-red-600 text-white rounded-full mx-auto flex items-center justify-center font-bold mb-3">3</div>
+        <h4 class="font-semibold">Donate</h4>
+        <p class="muted mt-2">Collection takes about 8–12 minutes — comfortable seating and professional staff.</p>
+      </div>
+
+      <div class="card-strong p-6 text-center">
+        <div class="w-12 h-12 bg-red-600 text-white rounded-full mx-auto flex items-center justify-center font-bold mb-3">4</div>
+        <h4 class="font-semibold">Recovery</h4>
+        <p class="muted mt-2">Rest and refreshments for 10–15 minutes. You're ready to go home.</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-8">
+      <button onclick="checkAuth('donate')" class="px-8 py-3 rounded-lg btn-brand shadow-lg">Schedule Donation</button>
+    </div>
+  </div>
+</section>
+
+<!-- Blood compatibility -->
+<section class="py-12 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-6">
+      <h3 class="text-2xl font-bold">Blood Type Compatibility</h3>
+      <p class="muted mt-2">Know who can receive and who to receive from.</p>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white rounded-lg overflow-hidden shadow-md">
+        <thead class="bg-red-600 text-white">
+          <tr>
+            <th class="py-3 px-4 text-left">Blood Type</th>
+            <th class="py-3 px-4 text-center">Can Donate To</th>
+            <th class="py-3 px-4 text-center">Can Receive From</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-800">
+          <tr class="border-b hover:bg-gray-50"><td class="py-3 px-4">A+</td><td class="py-3 px-4 text-center compatibility-cell">A+, AB+</td><td class="py-3 px-4 text-center compatibility-cell">A+, A-, O+, O-</td></tr>
+          <tr class="border-b hover:bg-gray-50"><td class="py-3 px-4">A-</td><td class="py-3 px-4 text-center compatibility-cell">A+, A-, AB+, AB-</td><td class="py-3 px-4 text-center compatibility-cell">A-, O-</td></tr>
+          <tr class="border-b hover:bg-gray-50"><td class="py-3 px-4">B+</td><td class="py-3 px-4 text-center compatibility-cell">B+, AB+</td><td class="py-3 px-4 text-center compatibility-cell">B+, B-, O+, O-</td></tr>
+          <tr class="border-b hover:bg-gray-50"><td class="py-3 px-4">B-</td><td class="py-3 px-4 text-center compatibility-cell">B+, B-, AB+, AB-</td><td class="py-3 px-4 text-center compatibility-cell">B-, O-</td></tr>
+          <tr class="border-b hover:bg-gray-50"><td class="py-3 px-4">AB+</td><td class="py-3 px-4 text-center compatibility-cell">AB+ only</td><td class="py-3 px-4 text-center compatibility-cell">All Blood Types</td></tr>
+          <tr class="border-b hover:bg-gray-50"><td class="py-3 px-4">AB-</td><td class="py-3 px-4 text-center compatibility-cell">AB+, AB-</td><td class="py-3 px-4 text-center compatibility-cell">A-, B-, AB-, O-</td></tr>
+          <tr class="border-b hover:bg-gray-50"><td class="py-3 px-4">O+</td><td class="py-3 px-4 text-center compatibility-cell">O+, A+, B+, AB+</td><td class="py-3 px-4 text-center compatibility-cell">O+, O-</td></tr>
+          <tr class="hover:bg-gray-50"><td class="py-3 px-4">O-</td><td class="py-3 px-4 text-center compatibility-cell">All Blood Types</td><td class="py-3 px-4 text-center compatibility-cell">O- only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm muted mt-3 italic text-center">Note: Compatibility shown is simplified. Blood transfusions require crossmatching and medical oversight.</p>
+  </div>
+</section>
+
+<!-- Search & Register compact combined (interactive) -->
+<section id="search" class="py-14 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Search -->
+      <div class="card-strong p-6">
+        <h3 class="text-xl font-semibold mb-3">Search Donors (Demo)</h3>
+        <p class="muted mb-4">Search our demo donor list by city or blood group.</p>
+        <div class="flex gap-3 mb-4">
+          <input id="searchCity" type="text" placeholder="City (e.g., Machilipatnam)" class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600">
+          <select id="searchBlood" class="px-3 py-2 border rounded-lg">
+            <option value="">All Groups</option><option>A+</option><option>B+</option><option>O+</option><option>AB+</option>
+          </select>
+          <button id="doSearch" class="px-4 py-2 btn-brand rounded-lg">Search</button>
+        </div>
+        <div id="searchResults" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Register -->
+      <div class="card-strong p-6">
+        <h3 class="text-xl font-semibold mb-3">Register as Donor (Demo)</h3>
+        <p class="muted mb-4">Add a donor to the demo list — this won't save to a server.</p>
+
+        <form id="regForm" class="space-y-3">
+          <input name="name" placeholder="Full name" class="w-full px-4 py-2 border rounded-lg" required>
+          <div class="grid grid-cols-2 gap-3">
+            <select name="blood" class="px-3 py-2 border rounded-lg" required>
+              <option value="">Blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+            <input name="city" id="cityInput" placeholder="City" class="px-4 py-2 border rounded-lg" required>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input name="email" type="email" placeholder="Email (optional)" class="px-4 py-2 border rounded-lg">
+            <input name="phone" placeholder="Phone" class="px-4 py-2 border rounded-lg">
+          </div>
+          <button type="submit" class="w-full btn-brand px-4 py-2 rounded-lg">Submit Registration</button>
+        </form>
+
+        <div id="regMsg" class="mt-3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency -->
+<section id="emergency" class="py-14 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="grid lg:grid-cols-2 gap-8">
+      <div>
+        <h3 class="text-xl font-semibold mb-3">Post Emergency Request</h3>
+        <div class="card-strong p-6">
+          <form id="emForm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+              <input name="title" placeholder="Case title (e.g., Urgent O+ needed)" class="px-4 py-2 border rounded-lg" required>
+              <select name="blood" class="px-4 py-2 border rounded-lg" required>
+                <option value="">Blood Group</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+              </select>
+              <input name="city" placeholder="City" class="px-4 py-2 border rounded-lg" required>
+              <input name="contact" placeholder="Contact number" class="px-4 py-2 border rounded-lg" required>
+            </div>
+
+            <textarea name="desc" placeholder="Details (hospital, urgency, landmark...)" rows="4" class="w-full px-4 py-2 border rounded-lg mb-3"></textarea>
+            <button type="submit" class="btn-brand px-6 py-2 rounded-lg">Post Emergency</button>
+          </form>
+
+          <div id="emMsg" class="mt-3"></div>
+        </div>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1600180758891-9da7a0b6b5a2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b4e3a2b8d4a8b9c3f1a2b7c8d9e0f1a"
+             alt="emergency" class="feature-img mb-4">
+        <div class="card-strong p-4">
+          <h4 class="font-semibold">Emergency Posting Tips</h4>
+          <ul class="muted mt-2 list-disc ml-5">
+            <li>Provide exact city and contact details for quick reach.</li>
+            <li>Mention nearest hospital or landmark to help donors locate faster.</li>
+            <li>Specify units required and urgency level (critical, urgent, standard).</li>
+          </ul>
+          <div class="mt-3">
+            <button onclick="checkAuth('emergency')" class="px-4 py-2 btn-outline-brand rounded-lg">Post Emergency (Login required)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-10">
+  <div class="container mx-auto px-4 text-center">
+    <div class="mb-4 text-lg font-semibold">LifeFlow — Community Blood Support</div>
+    <p class="muted">Partnered with Dr. Pattabhi Red Cross Blood Bank, Machilipatnam</p>
+    <div class="mt-4 muted text-sm">&copy; 2025 LifeFlow. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Login Modal -->
+<div id="login-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-lg w-full max-w-md mx-4">
+    <div class="p-4 border-b flex justify-between items-center">
+      <h3 class="text-lg font-semibold">Login</h3>
+      <button onclick="closeLoginModal()" class="text-gray-500 hover:text-gray-700">&times;</button>
+    </div>
+    <div class="p-6">
+      <form id="login-form" onsubmit="return handleLoginSubmit(event)">
+        <label class="block text-sm font-medium muted">Email</label>
+        <input id="login-email" type="email" required class="w-full px-3 py-2 border rounded-lg mb-3">
+        <label class="block text-sm font-medium muted">Password</label>
+        <input id="login-password" type="password" required minlength="6" class="w-full px-3 py-2 border rounded-lg mb-4">
+        <button type="submit" class="btn-brand w-full px-4 py-2 rounded-lg">Login</button>
+      </form>
+      <div class="mt-3 text-center muted">Don't have account? <a href="#" class="text-red-500" onclick="openRegisterModal()">Register</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div id="register-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-lg w-full max-w-md mx-4">
+    <div class="p-4 border-b flex justify-between items-center">
+      <h3 class="text-lg font-semibold">Register</h3>
+      <button onclick="closeRegisterModal()" class="text-gray-500 hover:text-gray-700">&times;</button>
+    </div>
+    <div class="p-6">
+      <form id="register-form" onsubmit="return handleRegisterSubmit(event)">
+        <label class="block text-sm font-medium muted">Full Name</label>
+        <input id="register-name" type="text" required class="w-full px-3 py-2 border rounded-lg mb-2">
+        <label class="block text-sm font-medium muted">Email</label>
+        <input id="register-email" type="email" required class="w-full px-3 py-2 border rounded-lg mb-2">
+        <label class="block text-sm font-medium muted">Password</label>
+        <input id="register-password" type="password" required minlength="6" class="w-full px-3 py-2 border rounded-lg mb-3">
+        <label class="block text-sm font-medium muted">Blood Type</label>
+        <select id="register-blood-type" required class="w-full px-3 py-2 border rounded-lg mb-4">
+          <option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+        </select>
+        <button type="submit" class="btn-brand w-full px-4 py-2 rounded-lg">Register</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Donation Modal -->
+<div id="donation-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50 overflow-auto py-8">
+  <div class="bg-white rounded-lg w-full max-w-3xl mx-4">
+    <div class="p-4 border-b flex justify-between items-center">
+      <h3 class="text-lg font-semibold">Donation Application</h3>
+      <button onclick="closeDonationModal()" class="text-gray-500 hover:text-gray-700">&times;</button>
+    </div>
+    <div class="p-6 max-h-[70vh] overflow-y-auto">
+      <form id="donation-application-form" onsubmit="return handleDonationApplicationSubmit(event)">
+        <!-- condensed fields for demo -->
+        <div class="grid gap-3 md:grid-cols-2">
+          <input id="donor-full-name" placeholder="Full name" required class="px-3 py-2 border rounded-lg">
+          <input id="donor-age" type="number" min="18" max="65" placeholder="Age" required class="px-3 py-2 border rounded-lg">
+          <select id="donor-blood-group" required class="px-3 py-2 border rounded-lg">
+            <option value="">Blood group</option><option>A+</option><option>B+</option><option>O+</option><option>AB+</option>
+          </select>
+          <input id="donor-mobile" type="tel" placeholder="Mobile" required class="px-3 py-2 border rounded-lg">
+          <input id="donor-email" type="email" placeholder="Email" required class="px-3 py-2 border rounded-lg">
+          <input id="donor-city" placeholder="City" required class="px-3 py-2 border rounded-lg">
+        </div>
+        <div class="mt-4">
+          <textarea id="donor-address" placeholder="Address" class="w-full px-3 py-2 border rounded-lg"></textarea>
+        </div>
+        <div class="mt-4 text-right">
+          <button type="submit" class="btn-brand px-5 py-2 rounded-lg">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Demo data & scripts -->
+<script>
+  // Mobile menu toggle
+  document.getElementById('mobile-open').onclick = function() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+  };
+
+  // Simple auth simulation
+  let isAuthenticated = false;
+
+  function openLoginModal(){ document.getElementById('login-modal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+  function closeLoginModal(){ document.getElementById('login-modal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
+  function openRegisterModal(){ document.getElementById('register-modal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+  function closeRegisterModal(){ document.getElementById('register-modal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
+  function openDonationModal(){ document.getElementById('donation-modal').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+  function closeDonationModal(){ document.getElementById('donation-modal').classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
+
+  // Demo donors (in-memory)
+  const donors = [
+    { name:'Ramesh Kumar', blood:'A+', city:'Machilipatnam', phone:'9876543210', email:'' },
+    { name:'Priya Sharma', blood:'O+', city:'Vijayawada', phone:'9988776655', email:'' },
+    { name:'Kiran Rao', blood:'B+', city:'Machilipatnam', phone:'9123456780', email:'' }
+  ];
+
+  // Render search results
+  function renderSearchResults(list) {
+    const out = document.getElementById('searchResults');
+    out.innerHTML = '';
+    if(!list.length) { out.innerHTML = '<div class="text-red-600 font-medium">No donors found.</div>'; return; }
+    list.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'p-4 border rounded-lg bg-white shadow-sm';
+      card.innerHTML = `<div class="flex justify-between items-start"><div>
+          <div class="font-semibold">${d.name}</div>
+          <div class="text-sm muted">${d.city}</div>
+          <div class="text-sm mt-1"><strong>Phone:</strong> ${d.phone}</div>
+        </div>
+        <div class="text-right">
+          <div class="px-3 py-1 rounded text-white" style="background:linear-gradient(90deg,var(--brand),var(--accent));">${d.blood}</div>
+        </div></div>`;
+      out.appendChild(card);
+    });
+  }
+
+  // Search handler
+  document.getElementById('doSearch').addEventListener('click', () => {
+    const city = (document.getElementById('searchCity').value || '').trim().toLowerCase();
+    const blood = (document.getElementById('searchBlood').value || '').trim();
+    let res = donors.slice();
+    if(city) res = res.filter(d => d.city.toLowerCase().includes(city));
+    if(blood) res = res.filter(d => d.blood === blood);
+    renderSearchResults(res);
+  });
+
+  // Registration (demo)
+  document.getElementById('regForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const name = f.get('name') || 'Unknown';
+    const blood = f.get('blood') || '';
+    const city = f.get('city') || '';
+    const email = f.get('email') || '';
+    const phone = f.get('phone') || '';
+    donors.push({ name, blood, city, phone, email });
+    document.getElementById('regMsg').innerHTML = '<div class="text-green-700">Registered (demo). Donor added to local list.</div>';
+    e.target.reset();
+    setTimeout(()=>{ document.getElementById('regMsg').innerHTML = ''; }, 3500);
+  });
+
+  // Emergency form
+  document.getElementById('emForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const title = f.get('title'), blood = f.get('blood'), city = f.get('city'), contact = f.get('contact');
+    if(!title || !blood || !city || !contact) { alert('Please fill required fields.'); return; }
+    console.log('Emergency posted (demo):', Object.fromEntries(f.entries()));
+    document.getElementById('emMsg').innerHTML = '<div class="text-green-700">Emergency posted (demo). Matching donors will be contacted if this were live.</div>';
+    e.target.reset();
+    setTimeout(()=> document.getElementById('emMsg').innerHTML = '', 3500);
+  });
+
+  // Login submit (demo)
+  function handleLoginSubmit(ev) {
+    ev.preventDefault();
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    if(!email || !password) { alert('Enter email and password'); return false; }
+    // demo success
+    isAuthenticated = true;
+    closeLoginModal();
+    alert('Login successful (demo).');
+    return false;
+  }
+
+  // Register submit (demo)
+  function handleRegisterSubmit(ev) {
+    ev.preventDefault();
+    const name = document.getElementById('register-name').value;
+    const email = document.getElementById('register-email').value;
+    const pw = document.getElementById('register-password').value;
+    const blood = document.getElementById('register-blood-type').value;
+    if(!name || !email || !pw || !blood) { alert('Fill all fields'); return false; }
+    // demo: pretend to register
+    alert('Registration successful (demo). Please login.');
+    closeRegisterModal();
+    openLoginModal();
+    return false;
+  }
+
+  // Donation application submit (demo)
+  function handleDonationApplicationSubmit(ev) {
+    ev.preventDefault();
+    const data = {
+      name: document.getElementById('donor-full-name').value,
+      age: document.getElementById('donor-age').value,
+      blood: document.getElementById('donor-blood-group').value,
+      mobile: document.getElementById('donor-mobile').value,
+      email: document.getElementById('donor-email').value,
+      city: document.getElementById('donor-city').value,
+      address: document.getElementById('donor-address').value
+    };
+    for(const k in data) if(!data[k]) { alert('Please fill all fields'); return false; }
+    donors.push({ name: data.name, blood: data.blood, city: data.city, phone: data.mobile, email: data.email });
+    alert('Donation application submitted (demo). Thank you!');
+    closeDonationModal();
+    return false;
+  }
+
+  // checkAuth used by donate/emergency buttons
+  function checkAuth(feature) {
+    if(!isAuthenticated) { openLoginModal(); return; }
+    if(feature === 'donate') openDonationModal();
+    if(feature === 'emergency') document.getElementById('emergency').scrollIntoView({ behavior:'smooth' });
+  }
+
+  // Attach handlers to forms exposed in markup
+  window.handleLoginSubmit = handleLoginSubmit;
+  window.handleRegisterSubmit = handleRegisterSubmit;
+  window.handleDonationApplicationSubmit = handleDonationApplicationSubmit;
+  window.closeLoginModal = closeLoginModal;
+  window.openRegisterModal = openRegisterModal;
+  window.closeRegisterModal = closeRegisterModal;
+  window.openDonationModal = openDonationModal;
+  window.closeDonationModal = closeDonationModal;
+  window.checkAuth = checkAuth;
+
+  // Initial render
+  document.addEventListener('DOMContentLoaded', () => {
+    renderSearchResults(donors.slice(0,3));
+  });
+
+  // Active nav highlight on scroll
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  function highlightNav(){
+    const offset = 140;
+    navLinks.forEach(l => l.classList.remove('font-semibold','text-red-600'));
+    for(const l of navLinks){
+      const id = l.getAttribute('href')?.slice(1);
+      if(!id) continue;
+      const sec = document.getElementById(id);
+      if(!sec) continue;
+      const r = sec.getBoundingClientRect();
+      if(r.top <= offset && r.bottom > offset){ l.classList.add('font-semibold','text-red-600'); break; }
+    }
+  }
+  document.addEventListener('scroll', highlightNav);
+  window.addEventListener('load', highlightNav);
+
+  // One-line frontend change detector (MutationObserver)
+  new MutationObserver(()=>console.log('Frontend changed')).observe(document.documentElement, { subtree:true, childList:true, attributes:true });
+</script>
+</body>
+</html>

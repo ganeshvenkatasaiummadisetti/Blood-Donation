@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications - LifeFlow{% endblock %}
+
+{% block content %}
+<div class="py-10">
+  <div class="container mx-auto px-4">
+    <h1 class="text-2xl font-bold mb-2">Recent Notifications</h1>
+    <p class="text-gray-600 mb-6">Recent notification attempts (recipient information is masked for privacy).</p>
+
+    {% if notifications %}
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>Method</th>
+            <th>Recipient (masked)</th>
+            <th>Status</th>
+            <th>Emergency</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for n in notifications %}
+          <tr>
+            <td class="text-sm text-gray-600">{{ n.created_at }}</td>
+            <td>{{ n.method }}</td>
+            <td>{{ n.masked_recipient }}</td>
+            <td style="max-width:360px; white-space:pre-wrap;">{{ n.status }}</td>
+            <td>{{ n.emergency_id or '-' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="text-gray-600">No notifications logged yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

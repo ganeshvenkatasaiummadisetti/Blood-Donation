@@ -1,0 +1,21 @@
+<section id="home" class="hero-bg text-white py-16">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div>
+<h1 class="text-4xl md:text-5xl font-extrabold mb-4 text-white">
+  Donate Blood — Save Lives
+</h1>        <p class="lead-strong text-lg md:text-xl mb-6 text-white">
+  LifeFlow connects willing donors with hospitals and patients in urgent need. Fast, reliable, and community-driven.
+</p> <div class="flex gap-3 flex-wrap">
+         <a href="{{ url_for('search_page') }}" class="btn-brand px-6 py-3 rounded-lg shadow text-white">
+  Find Donor
+</a><a href="{{ url_for('register') }}" class="btn-outline px-6 py-3 rounded-lg">Register</a>
+        </div>
+      </div>
+
+      <div class="hidden lg:block">
+        <img src="{{ url_for('static', filename='img/hero.svg') }}" alt="donation" class="rounded-lg shadow-lg" style="max-width: 100%; height: auto; display: block;">
+      </div>
+    </div>
+  </div>
+</section>

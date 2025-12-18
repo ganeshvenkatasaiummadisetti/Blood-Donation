@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Post Emergency Request - LifeFlow{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+{% endblock %}
+
+{% block content %}
+<div class="py-10">
+  <div class="container mx-auto px-4 max-w-5xl">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <!-- Left: Critical Form -->
+      <div class="animate__animated animate__fadeInLeft">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="text-3xl">🚨</span>
+          <h2 class="text-3xl font-bold text-red-700">Emergency Alert</h2>
+        </div>
+        <p class="text-gray-600 mb-6">Post an urgent blood requirement. Matching donors will be notified immediately.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for cat, msg in messages %}
+              <div class="p-3 rounded mb-4 {% if cat == 'success' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+                {{ msg }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form id="emForm" method="post" action="{{ url_for('emergency') }}" class="space-y-4">
+          <div>
+            <label for="title" class="block font-medium text-gray-800 mb-1">Case Title <span class="text-red-600">*</span></label>
+            <input type="text" id="title" name="title" placeholder="e.g., Urgent O+ blood required" required class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:border-red-600 focus:outline-none transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="blood" class="block font-medium text-gray-800 mb-1">Blood Group <span class="text-red-600">*</span></label>
+              <select id="blood" name="blood" required class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:border-red-600 focus:outline-none transition">
+                <option value="">Select Blood Group</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div>
+              <label for="city" class="block font-medium text-gray-800 mb-1">City <span class="text-red-600">*</span></label>
+              <input type="text" id="city" name="city" placeholder="Machilipatnam" required class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:border-red-600 focus:outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact" class="block font-medium text-gray-800 mb-1">Contact Number <span class="text-red-600">*</span></label>
+            <input type="tel" id="contact" name="contact" placeholder="+91 9999999999" required class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:border-red-600 focus:outline-none transition" />
+          </div>
+
+          <div>
+            <label for="desc" class="block font-medium text-gray-800 mb-1">Details</label>
+            <textarea id="desc" name="desc" placeholder="Hospital name, landmark, urgency level, number of units needed..." rows="4" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-600 focus:outline-none transition resize-none"></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-red-600 to-red-500 text-white font-semibold rounded-lg hover:shadow-lg transition transform hover:scale-105">
+              🔔 Post Emergency Alert
+            </button>
+          </div>
+        </form>
+
+        <p class="text-center text-gray-600 text-sm mt-4">
+          <a href="{{ url_for('index') }}" class="text-red-600 font-semibold hover:underline">Back to home</a>
+        </p>
+      </div>
+
+      <!-- Right: Emergency Info and Tips -->
+      <div class="animate__animated animate__fadeInRight">
+        <div class="card-strong p-6 mb-6 border-l-4 border-red-600 bg-red-50">
+          <img src="{{ url_for('static', filename='img/emergency.svg') }}" alt="Emergency" class="w-full rounded-lg mb-4">
+          <h3 class="text-xl font-bold text-red-700 mb-2">⚡ How It Works</h3>
+          <ul class="space-y-2 text-gray-700 text-sm">
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">✓</span>
+              <span>All donors with matching <strong>blood type</strong> in your <strong>city</strong> will be notified</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">✓</span>
+              <span><strong>Email alerts</strong> sent instantly with full details and your contact number</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">✓</span>
+              <span><strong>SMS alerts</strong> available to reach donors with phone numbers on file</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">✓</span>
+              <span>Donors can directly call you or go to the hospital location provided</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-strong p-4 bg-yellow-50">
+          <h4 class="font-semibold text-yellow-800 mb-2">⚠️ Quick Response</h4>
+          <p class="text-sm text-gray-700">Donors matching your blood group request will be notified within minutes via email and SMS. Response time is crucial in emergencies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

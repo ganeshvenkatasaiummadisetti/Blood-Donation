@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Home - LifeFlow{% endblock %}
+
+{% block content %}
+  <!-- Hero section from partial -->
+  {% include 'partials/_hero.html' %}
+
+  <!-- Search Donors section -->
+  <section class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-3xl font-bold mb-3">Find a Donor Near You</h3>
+          <p class="muted mb-4">Search for blood donors by blood group and city. Get instant access to a network of willing donors ready to help.</p>
+          <a href="{{ url_for('search_page') }}" class="inline-block btn">Search Now →</a>
+        </div>
+        <div class="hidden lg:block">
+          <img src="{{ url_for('static', filename='img/search.svg') }}" alt="search" class="w-full rounded-lg shadow-lg">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Feature Grid -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Why Use LifeFlow?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="panel text-center">
+          <div class="text-4xl mb-3">🩸</div>
+          <h4 class="font-semibold text-red-700 text-lg">Find Donors</h4>
+          <p class="muted mt-2">Search our database of verified donors by blood type and location. Quick and easy access to life-saving resources.</p>
+        </div>
+
+        <div class="panel text-center">
+          <div class="text-4xl mb-3">🚨</div>
+          <h4 class="font-semibold text-red-700 text-lg">Emergency Request</h4>
+          <p class="muted mt-2">Create an emergency request to notify matching donors nearby.</p>
+          <div class="mt-4">
+            <a href="{{ url_for('emergency') }}" class="inline-block btn">Post Now →</a>
+          </div>
+        </div>
+
+        <div class="panel text-center">
+          <div class="text-4xl mb-3">📱</div>
+          <h4 class="font-semibold text-red-700 text-lg">Instant Notifications</h4>
+          <p class="muted mt-2">Donors receive instant email and SMS alerts when a matching emergency request is posted in their area.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A short theory section about blood donation -->
+  <section class="py-10 bg-white">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <h3 class="text-2xl font-bold mb-3">A little science behind blood donation</h3>
+      <p class="muted">Blood is made up of plasma, red blood cells, white blood cells and platelets. Different blood types are determined by antigens on the surface of red blood cells. Matching donor and recipient blood types reduces the risk of immune reactions during transfusions. Universal donors (O-) can donate to most types and universal recipients (AB+) can receive from any type, but medical crossmatching is always required before transfusion.</p>
+    </div>
+  </section>
+{% endblock %}

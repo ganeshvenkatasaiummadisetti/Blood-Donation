@@ -1,0 +1,76 @@
+<nav class="bg-white border-b border-gray-200">
+  <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <a href="{{ url_for('index') }}" class="text-2xl font-bold bg-gradient-to-r from-red-700 to-red-600 bg-clip-text text-transparent">LifeFlow</a>
+      <div class="text-sm text-gray-600">Blood Donation & Emergency Help</div>
+    </div>
+
+    <div class="hidden md:flex items-center space-x-4">
+      <a href="{{ url_for('index') }}" class="text-gray-600 hover:text-red-700 transition"><b>Home</b></a>
+      <a href="{{ url_for('search_page') }}" class="text-gray-600 hover:text-red-700 transition"><b>Search</b></a>
+      <a href="{{ url_for('emergency') }}" class="text-gray-600 hover:text-red-700 transition"><b>Emergency</b></a>
+      <a href="{{ url_for('public_notifications') }}" class="text-gray-600 hover:text-red-700 transition"><b>Notifications</b></a>
+      
+      {% if username %}
+        <!-- Donor is logged in -->
+        <div class="flex items-center space-x-3 pl-4 border-l border-gray-300">
+          <a href="{{ url_for('donor_profile', donor_id=session.get('donor_id')) }}" class="flex items-center space-x-2 hover:bg-red-50 px-3 py-2 rounded-lg transition" title="View Profile">
+            <span class="text-lg">👤</span>
+            <span class="text-sm font-semibold text-red-700">{{ username }}</span>
+          </a>
+          <a href="{{ url_for('donor_logout') }}" class="text-gray-600 hover:text-red-700 transition text-sm">Logout</a>
+        </div>
+      {% else %}
+        <!-- Donor not logged in -->
+        <a href="{{ url_for('register') }}" class="text-gray-600 hover:text-red-700 transition"><b>Register</b></a>
+        <a href="{{ url_for('donor_login') }}" class="px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg font-semibold hover:shadow-lg transition">Donor Login</a>
+        <a href="{{ url_for('admin') }}" class="text-gray-600 hover:text-red-700 transition text-sm font-semibold"><b>Admin</b></a>
+      {% endif %}
+    </div>
+
+    <div class="md:hidden">
+      <button id="mobile-open" class="p-2 rounded hover:bg-gray-100">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Simple mobile menu (toggle with minimal JS) -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+    <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+      <a href="{{ url_for('index') }}" class="text-gray-700 hover:text-red-700 transition">Home</a>
+      <a href="{{ url_for('search_page') }}" class="text-gray-700 hover:text-red-700 transition">Search Donor</a>
+      <a href="{{ url_for('emergency') }}" class="text-gray-700 hover:text-red-700 transition">Emergency Alert</a>
+      <a href="{{ url_for('public_notifications') }}" class="text-gray-700 hover:text-red-700 transition">Notifications</a>
+      
+      {% if username %}
+        <!-- Donor is logged in - mobile -->
+        <div class="pt-3 border-t border-gray-200">
+          <a href="{{ url_for('donor_profile', donor_id=session.get('donor_id')) }}" class="block text-sm font-semibold text-red-700 hover:bg-red-50 px-3 py-2 rounded-lg transition">
+            👤 {{ username }} (View Profile)
+          </a>
+          <a href="{{ url_for('donor_logout') }}" class="block text-sm text-gray-600 hover:text-red-700 px-3 py-2 rounded-lg transition">Logout</a>
+        </div>
+      {% else %}
+        <!-- Donor not logged in - mobile -->
+        <a href="{{ url_for('register') }}" class="text-gray-700 hover:text-red-700 transition">Register Donor</a>
+        <a href="{{ url_for('donor_login') }}" class="px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg font-semibold text-center hover:shadow-lg transition">Donor Login</a>
+        <a href="{{ url_for('admin') }}" class="text-gray-700 hover:text-red-700 transition font-semibold text-sm border-t pt-3"><b>Admin Login</b></a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<script>
+  // very small mobile menu toggle — keeps templates simple and self-contained
+  document.addEventListener('click', function (e) {
+    const btn = document.getElementById('mobile-open');
+    const menu = document.getElementById('mobile-menu');
+    if (!btn || !menu) return;
+    if (e.target === btn || btn.contains(e.target)) {
+      menu.classList.toggle('hidden');
+    }
+  });
+</script>

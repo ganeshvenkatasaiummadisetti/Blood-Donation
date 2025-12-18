@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Register as Donor - LifeFlow{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+{% endblock %}
+
+{% block content %}
+<div class="py-10">
+  <div class="container mx-auto px-4 max-w-5xl">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <!-- Left: Form -->
+      <div class="animate__animated animate__fadeInLeft">
+        <h2 class="text-3xl font-bold text-red-700 mb-2">Become a Life Saver</h2>
+        <p class="text-gray-600 mb-6">Register as a blood donor and help save lives. Join our community today.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for cat, msg in messages %}
+              <div class="p-3 rounded mb-4 {% if cat == 'success' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+                {{ msg }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form id="donorForm" method="post" action="{{ url_for('register') }}" class="space-y-4">
+          <div>
+            <label for="name" class="block font-medium text-gray-800 mb-1">Full Name <span class="text-red-600">*</span></label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-600 focus:outline-none transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="blood" class="block font-medium text-gray-800 mb-1">Blood Group <span class="text-red-600">*</span></label>
+              <select id="blood" name="blood" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-600 focus:outline-none transition">
+                <option value="">Select Blood Group</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div>
+              <label for="city" class="block font-medium text-gray-800 mb-1">City <span class="text-red-600">*</span></label>
+              <input type="text" id="city" name="city" placeholder="Vijayawada" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-600 focus:outline-none transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="email" class="block font-medium text-gray-800 mb-1">Email <span class="text-red-600">*</span></label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-600 focus:outline-none transition" />
+            </div>
+            <div>
+              <label for="phone" class="block font-medium text-gray-800 mb-1">Phone <span class="text-red-600">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 9999999999" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-600 focus:outline-none transition" />
+
+                     <div>
+                       <label for="password" class="block font-medium text-gray-800 mb-1">Password <span class="text-red-600">*</span></label>
+                       <input type="password" id="password" name="password" placeholder="At least 6 characters" required minlength="6" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-600 focus:outline-none transition" />
+                       <p class="text-xs text-gray-500 mt-1">Password must be at least 6 characters</p>
+                     </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-red-600 to-red-500 text-white font-semibold rounded-lg hover:shadow-lg transition transform hover:scale-105">
+              Registration
+            </button>
+          </div>
+
+          <div id="donorMsg" class="text-sm text-gray-600 mt-2"></div>
+        </form>
+
+        <p class="text-center text-gray-600 text-sm mt-4">
+          Already registered? <a href="{{ url_for('index') }}" class="text-red-600 font-semibold hover:underline">Back to home</a>
+        </p>
+      </div>
+
+      <!-- Right: Info and Benefits -->
+      <div class="animate__animated animate__fadeInRight">
+        <div class="card-strong p-6 mb-6">
+          <img src="{{ url_for('static', filename='img/about.svg') }}" alt="Registration" class="w-full rounded-lg mb-4">
+          <h3 class="text-xl font-bold text-red-700 mb-2">Why Register?</h3>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">✓</span>
+              <span>Help save lives in your community</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">✓</span>
+              <span>Receive alerts for emergency requests</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">✓</span>
+              <span>Simple and safe donation process</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">✓</span>
+              <span>Join a network of caring donors</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-strong p-4 bg-red-50">
+          <h4 class="font-semibold text-red-700 mb-2">Quick Facts</h4>
+          <p class="text-sm text-gray-700">One blood donation can help save up to 3 lives. Donors can donate once every 56 days (8 weeks).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
